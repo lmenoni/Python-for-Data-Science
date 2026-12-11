@@ -1,6 +1,7 @@
 import sys
 import string
 
+
 def count_and_print(s: str):
     clen = len(s)
     print("The text contains", clen, "characters")
@@ -20,6 +21,7 @@ def count_and_print(s: str):
     nDigits = sum(1 for c in s if c.isdigit())
     print(nDigits, "digits")
 
+
 def main():
     args = sys.argv
     narg = len(args)
@@ -27,15 +29,15 @@ def main():
     try:
         assert narg <= 2, "too many arguments."
 
+        toCheck = ""
         if (narg < 2):
-            print("No arguments")
-            return
-        count_and_print(args[1])
+            toCheck = input("What is the text to count?\n")
+        else:
+            toCheck = args[1]
+        count_and_print(toCheck)
     except AssertionError as e:
         print(f"AssertionError: {e}")
-        
+
 
 if __name__ == "__main__":
     main()
-
-# TODO: tester.py e gestione input da terminale
